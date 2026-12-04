@@ -1,0 +1,14 @@
+C:\Users\User\Documents\Lab21-Sahabutdinova\bin\Debug\net10.0\Lab21-Sahabutdinova.exe
+C:\Users\User\Documents\Lab21-Sahabutdinova\bin\Debug\net10.0\Lab21-Sahabutdinova.deps.json
+C:\Users\User\Documents\Lab21-Sahabutdinova\bin\Debug\net10.0\Lab21-Sahabutdinova.runtimeconfig.json
+C:\Users\User\Documents\Lab21-Sahabutdinova\bin\Debug\net10.0\Lab21-Sahabutdinova.dll
+C:\Users\User\Documents\Lab21-Sahabutdinova\bin\Debug\net10.0\Lab21-Sahabutdinova.pdb
+C:\Users\User\Documents\Lab21-Sahabutdinova\obj\Debug\net10.0\Lab21-Sahabutdinova.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\Documents\Lab21-Sahabutdinova\obj\Debug\net10.0\Lab21-Sahabutdinova.AssemblyInfoInputs.cache
+C:\Users\User\Documents\Lab21-Sahabutdinova\obj\Debug\net10.0\Lab21-Sahabutdinova.AssemblyInfo.cs
+C:\Users\User\Documents\Lab21-Sahabutdinova\obj\Debug\net10.0\Lab21-Sahabutdinova.csproj.CoreCompileInputs.cache
+C:\Users\User\Documents\Lab21-Sahabutdinova\obj\Debug\net10.0\Lab21-Sahabutdinova.dll
+C:\Users\User\Documents\Lab21-Sahabutdinova\obj\Debug\net10.0\refint\Lab21-Sahabutdinova.dll
+C:\Users\User\Documents\Lab21-Sahabutdinova\obj\Debug\net10.0\Lab21-Sahabutdinova.pdb
+C:\Users\User\Documents\Lab21-Sahabutdinova\obj\Debug\net10.0\Lab21-Sahabutdinova.genruntimeconfig.cache
+C:\Users\User\Documents\Lab21-Sahabutdinova\obj\Debug\net10.0\ref\Lab21-Sahabutdinova.dll
