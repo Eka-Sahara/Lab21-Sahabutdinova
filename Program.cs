@@ -1,98 +1,117 @@
-﻿// using System.Collections.Generic;
+﻿Console.Write("Сколько задач добавить сначала: ");
+int count = Convert.ToInt32(Console.ReadLine());
 
-// List<string> tasks = new List<string> { "Код", "Тест", "Код" };
-// tasks.Add("Отчёт");
-// tasks.Insert(1, "План");
-// System.Console.WriteLine(tasks.Count);
+List<string> tasks = new List<string>();
 
-// bool InsertTaskSafe(List<string> tasks, int index, string title)
-// {
-//     if (index < 0 || index > tasks.Count)
-//     {
-//         return false;
-//     }
-
-//     tasks.Insert(index, title);
-//     return true;
-// }
-
-// List<string> emptyTasks = new List<string>();
-// emptyTasks.Add("Код");
-
-// System.Console.WriteLine(emptyTasks.Count);
-// System.Console.WriteLine(emptyTasks[0]);
-
-// Console.WriteLine(tasks[0]);
-// Console.WriteLine(tasks[tasks.Count - 1]);
-
-// List<string> editableTasks = new List<string> { "Черновик" };
-// editableTasks[0] = "Готово";
-// Console.WriteLine(editableTasks[0]);
-// Console.WriteLine(editableTasks.Count);
-
-// void PrintTasks(List<string> tasks)
-// {
-//     if (tasks.Count == 0)
-//     {
-//         Console.WriteLine("Список пуст");
-//         return;
-//     }
-
-//     for (int i = 0; i < tasks.Count; i++)
-//     {
-//         Console.WriteLine($"{i}: {tasks[i]}");
-//     }
-// }
-
-// PrintTasks(tasks);
-
-// List<string> removedTasks = new List<string> { "Код", "Тест", "Код" };
-
-// bool removed = removedTasks.Remove("Код");
-// Console.WriteLine(removed);
-// PrintTasks(removedTasks);
-
-// Console.WriteLine(removedTasks.Remove("Экзамен"));
-// Console.WriteLine(removedTasks.Count);
-
-// removedTasks.RemoveAt(1);
-// PrintTasks(removedTasks);
-
-// bool RemoveTaskAtSafe(List<string> tasks, int index)
-// {
-//     if (index < 0 || index >= tasks.Count)
-//     {
-//         return false;
-//     }
-
-//     tasks.RemoveAt(index);
-//     return true;
-// }
-
-// List<int> scores = new List<int> { 10, 20, 30 };
-// scores.RemoveAt(1);
-
-// foreach (int score in scores)
-// {
-//     Console.Write($"{score} ");
-// }
-// System.Console.WriteLine();
-// System.Console.WriteLine(scores.Count);
-
-List<string> searchableTasks = new List<string> { "Код", "Тест", "Код" };
-
-// Console.WriteLine(searchableTasks.Contains("Код"));
-// Console.WriteLine(searchableTasks.Contains("План"));
-// Console.WriteLine(searchableTasks.IndexOf("Код"));
-// Console.WriteLine(searchableTasks.IndexOf("План"));
-
-int index = searchableTasks.IndexOf("План");
-
-if (index >= 0)
+for (int i = 0; i < count; i++)
 {
-    Console.WriteLine($"Первый индекс: {index}");
+    Console.Write($"Задача {i + 1}: ");
+    string title = Console.ReadLine() ?? "";
+    tasks.Add(title);
+}
+
+System.Console.WriteLine();
+PrintTasks(tasks);
+
+Console.Write("\nНовая задача: ");
+tasks.Add(Console.ReadLine() ?? "");
+
+System.Console.WriteLine("Задача добавлена.");
+
+Console.Write("\nНовая задача по индексу: ");
+string newTask = Console.ReadLine() ?? "";
+
+Console.Write("Индекс вставки: ");
+int index = int.Parse(Console.ReadLine());
+
+bool canInsertTask = InsertTaskSafe(tasks, index, newTask);
+
+if (canInsertTask)
+{
+    System.Console.WriteLine("Задача вставлена.");
 }
 else
 {
-    Console.WriteLine("Задача не найдена");
+    System.Console.WriteLine("Недопустимый индекс вставки.");
+}
+
+Console.Write("\nНазвание задачи для удаления: ");
+string taskToRemove = Console.ReadLine() ?? "";
+
+bool canRemoveTask = tasks.Remove(taskToRemove);
+
+if (canRemoveTask)
+{
+    System.Console.WriteLine("Первое совпадение удалено.");
+}
+else
+{
+    System.Console.WriteLine("Задача не найдена.");
+}
+
+Console.Write("\nИндекс задачи для удаления: ");
+int indexToRemove = int.Parse(Console.ReadLine());
+
+bool canRemoveByIndex = RemoveTaskAtSafe(tasks, indexToRemove);
+
+if (canRemoveByIndex)
+{
+    System.Console.WriteLine("Задача по индексу удалена.");
+} else
+{
+    System.Console.WriteLine("Недопустимый индекс.");
+}
+
+Console.Write("\nНазвание задачи для поиска: ");
+string taskToSearch = Console.ReadLine() ?? "";
+
+int searchedIndex = tasks.IndexOf(taskToSearch);
+
+if (searchedIndex != -1)
+{
+    System.Console.WriteLine($"Индекс задачи: {searchedIndex}");
+}
+else
+{
+    System.Console.WriteLine("Задача не найдена.");
+}
+
+System.Console.WriteLine("\n>>> Итоговый список дел <<<");
+System.Console.WriteLine($"\nКоличество задач: {tasks.Count}");
+PrintTasks(tasks);
+
+void PrintTasks(List<string> tasks)
+{
+    if (tasks.Count == 0)
+    {
+        Console.WriteLine("Список пуст");
+        return;
+    }
+
+    for (int i = 0; i < tasks.Count; i++)
+    {
+        Console.WriteLine($"{i}: {tasks[i]}");
+    }
+}
+
+bool InsertTaskSafe(List<string> tasks, int index, string title)
+{
+    if (index < 0 || index > tasks.Count)
+    {
+        return false;
+    }
+
+    tasks.Insert(index, title);
+    return true;
+}
+
+bool RemoveTaskAtSafe(List<string> tasks, int index)
+{
+    if (index < 0 || index >= tasks.Count)
+    {
+        return false;
+    }
+
+    tasks.RemoveAt(index);
+    return true;
 }
